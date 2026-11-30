@@ -24,7 +24,7 @@ These are measured with the toolchain, C library and OS a QNX product would use 
 ## How it works
 
 ```
- development PC (Windows; Linux via CI once published)               QNX 8.0 target (QEMU or board)
+ development PC (Windows; Linux in CI)                               QNX 8.0 target (QEMU or board)
  +-------------------------------+   TCP 7700   +-------------------------------------+
  | qsil runner (Python)          | <----------> | qsil-bus  (resource manager)        |
  |  - scenario.toml              |  STEP / OUT  |   /dev/qsil  <-- cat / echo from    |
@@ -94,7 +94,7 @@ python -m pip install -e .
 or put it on the Python path once per shell:
 
 ```sh
-export PYTHONPATH=host                 # Linux / macOS shell (untested)
+export PYTHONPATH=host                 # Linux / macOS shell (Linux runs in CI; macOS untested)
 $env:PYTHONPATH="host"                 # Windows PowerShell
 set PYTHONPATH=host                    # Windows cmd
 ```
@@ -108,7 +108,7 @@ python -m qsil suite --scenarios scenarios/cruise --target "host:build/host/{con
 
 `{controller}` is replaced by the controller named in each scenario, and `.exe` may be given or left out on any OS. Use a port that QEMU is not forwarding. All `python -m qsil` commands below assume `PYTHONPATH=host` (or use `qsil` after `pip install -e .`).
 
-Tests: `python -m unittest discover -s tests -v` runs unit tests of the comparison, checks and protocol, re-checks the aarch64 finding from the committed `02_ntc_open` trace pair (different bit-exact and with either tolerance alone, equivalent with both), and runs both host suites (after `tools/build.py host`). `.github/workflows/ci.yml` is set up to run the same on Linux and Windows runners (it first runs when the repository is published); the QNX side cannot run there (the SDP needs a license), so its runs are in `evidence/`.
+Tests: `python -m unittest discover -s tests -v` runs unit tests of the comparison, checks and protocol, re-checks the aarch64 finding from the committed `02_ntc_open` trace pair (different bit-exact and with either tolerance alone, equivalent with both), and runs both host suites (after `tools/build.py host`). `.github/workflows/ci.yml` runs the same on Linux and Windows runners on every push, plus the quick start (`pip install -e .`, `qsil demo --no-open`); the QNX side cannot run there (the SDP needs a license), so its runs are in `evidence/`.
 
 ## Examples
 
