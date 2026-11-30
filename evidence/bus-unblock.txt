@@ -1,0 +1,8 @@
+$ pidin -p cruise   (controller REPLY-blocked on qsil-bus, waiting for a run)
+     pid tid name                         prio STATE          Blocked                     
+60903448   1 tmp/qsil/cruise               10r REPLY          60882967                    
+$ slay -s INT -f cruise
+$ tail -3 /tmp/qsil/serve.log
+qsil-bus: waiting for host runner on port 7700
+qsil-bus: controller unblocked by a signal
+qsil-bus: controller closed /dev/qsil

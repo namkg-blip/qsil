@@ -1,0 +1,130 @@
+{
+  "scenario": "Wheel-speed noise does not trip the monitor",
+  "a": {
+    "dir": "runs/cruise-qnx-x86_64-vs-host/03_sensor_noise_robust/ref",
+    "target": "Windows host-reference-build (host (cruise))",
+    "verdict": "pass"
+  },
+  "b": {
+    "dir": "runs/cruise-qnx-x86_64-vs-host/03_sensor_noise_robust/qnx",
+    "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)",
+    "verdict": "pass"
+  },
+  "tolerance": 0.0,
+  "ulp": 0,
+  "steps": [
+    20000,
+    20000
+  ],
+  "equivalent": true,
+  "signals": [
+    {
+      "signal": "torque_cmd",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "cc_active",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "sensor_fault",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "v_est",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "v_set@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "cc_enable@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "brake@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "wheel_speed_l@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "wheel_speed_r@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    }
+  ]
+}

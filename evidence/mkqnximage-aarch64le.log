@@ -1,0 +1,19 @@
+/cygdrive/C//Users/<you>/qnx800/host/win64/x86_64/../../common/mkqnximage/qemu/stopimage: line 4: kill: (14380) - No such process
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: aarch64le
+Security: no
+Repositories:
+    
+    C:\\Users\\<you>/qnx800/target/qnx
+
+Options with non-default values:
+
+--root='yes'
+
+For full list of options, run "mkqnximage --options"

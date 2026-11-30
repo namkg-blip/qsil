@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qsil"
+version = "0.3.0"
+description = "Open target-in-the-loop (PIL-style) testing for QNX 8.0: host runner"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+qsil = "qsil.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "host"}
+packages = ["qsil"]

@@ -1,0 +1,17 @@
+thermal.c built for QNX aarch64le with the default controller flags plus -g:
+  qcc -Vgcc_ntoaarch64le -std=gnu11 -O2 -g -Itarget/include -c examples/thermal/thermal.c
+  ntoaarch64-objdump -d -l thermal.o
+
+Every fused multiply-add with the source line it belongs to:
+  thermal.c:95
+  41c:	1f412d8b 	fmadd	d11, d12, d1, d11
+  thermal.c:95
+  434:	1f412d8b 	fmadd	d11, d12, d1, d11
+
+Count: 2 (both on thermal.c:95, t_filt += alpha * (t_meas - t_filt))
+
+Same controller for QNX x86_64 (build/qnx/x86_64/obj/thermal.ctrl.o), ntox86_64-objdump -d:
+  vfmadd/vfmsub/vfnm instructions: 0
+
+Cruise controller for QNX aarch64le, default flags (build/qnx/aarch64le/obj/cruise.ctrl.o), ntoaarch64-objdump -d:
+  fmadd/fmsub/fnmadd/fnmsub instructions: 0

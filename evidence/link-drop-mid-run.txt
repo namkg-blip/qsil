@@ -1,0 +1,29 @@
+Host runner killed in the middle of a run (QNX 8.0 x86_64 under QEMU, cruise controller).
+
+=== controller process before the run (pid, name) ===
+61636610 cruise             
+
+=== bus 8 s into the run ===
+qsil-bus  QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64  port 7700  runs 6
+controller: cruise  state: RUNNING
+step 8054  t = 8.054 s  dt = 1.000 ms
+
+=== runner process killed; bus log, controller processes, bus state 4 s later ===
+qsil-bus: host link failed mid-run
+qqssiill-:b usst:e pr ufna i6l efdi:n iBroken pipes
+hed (aborted)
+(the two lines above are the controller's 'qsil: step failed: Broken pipe' and the bus's 'qsil-bus: run N finished (aborted)', written to the same log at the same moment)
+qsil-bus: controller closed /dev/qsil
+qsil-bus: controller 'cruise' registered 5 in / 4 out
+qsil-bus: waiting for host runner on port 7700
+--- controller processes:
+61759490 cruise             
+--- bus:
+qsil-bus  QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64  port 7700  runs 6
+controller: cruise  state: waiting for host runner
+
+=== next run ===
+[PASS] Brake pedal cancels cruise on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700): 12000 steps in 11.82 s, controller p99.9 16.3 us
+  CC-3a pass    cruise off within one period: cc_active <= 0 0.0 ms after t=8 s (limit 1 ms)
+  CC-3b pass    torque at zero within 300 ms: torque_cmd <= 0 10.0 ms after t=8 s (limit 300 ms)
+  report: runs\<run>\report.html

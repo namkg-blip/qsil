@@ -1,0 +1,106 @@
+{
+  "scenario": "Battery cooling follows a heat step",
+  "a": {
+    "dir": "runs/thermal-qnx-aarch64-nofma-vs-host/01_heat_step/ref",
+    "target": "Windows host-reference-build (host (thermal))",
+    "verdict": "pass"
+  },
+  "b": {
+    "dir": "runs/thermal-qnx-aarch64-nofma-vs-host/01_heat_step/qnx",
+    "target": "QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)",
+    "verdict": "pass"
+  },
+  "tolerance": 0.0,
+  "ulp": 0,
+  "steps": [
+    40000,
+    40000
+  ],
+  "equivalent": true,
+  "signals": [
+    {
+      "signal": "fan_duty",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "t_est",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "derate",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "sensor_fault",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "ntc_r@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "t_set@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "enable@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    }
+  ]
+}

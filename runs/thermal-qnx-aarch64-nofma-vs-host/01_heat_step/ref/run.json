@@ -1,0 +1,77 @@
+{
+  "scenario": "Battery cooling follows a heat step",
+  "scenario_file": "scenarios/thermal/01_heat_step.toml",
+  "requirement": "TH-1: The coolant temperature shall stay within 1.0 degC of the 35 degC target in steady state, and the fan command shall stay within 0..1.",
+  "description": "Heat input rises from 150 W to 280 W at 120 s. The controller converts the thermistor resistance with libm log() on every 10 ms step.",
+  "target": "Windows host-reference-build (host (thermal))",
+  "target_os": "Windows host-reference-build",
+  "emulated": false,
+  "target_kind": "host",
+  "controller": "thermal",
+  "inputs": [
+    "ntc_r",
+    "t_set",
+    "enable"
+  ],
+  "outputs": [
+    "fan_duty",
+    "t_est",
+    "derate",
+    "sensor_fault"
+  ],
+  "dt": 0.01,
+  "steps": 40000,
+  "faults": [],
+  "checks": [
+    {
+      "id": "TH-1a",
+      "name": "steady state before the step",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.16296089573421568,
+      "detail": "max |plant.t - t_set| = 0.163 (limit 1.0)"
+    },
+    {
+      "id": "TH-1b",
+      "name": "steady state after the step",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.010289211889961791,
+      "detail": "max |plant.t - t_set| = 0.01029 (limit 1.0)"
+    },
+    {
+      "id": "TH-1c",
+      "name": "fan command within 0..1",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        0.9653252440948639
+      ],
+      "detail": "fan_duty in [0, 0.9653] (allowed [0, 1])"
+    },
+    {
+      "id": "TH-1d",
+      "name": "no derating",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "detail": "derate in [0, 0] (allowed [0, 0])"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 0.1,
+    "median": 0.2,
+    "p99": 0.4,
+    "p999": 0.5,
+    "max": 9.3
+  },
+  "wall_seconds": 2.452222599997185,
+  "steps_per_second": 16311.732874513886,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:14:07"
+}

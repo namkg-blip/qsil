@@ -1,0 +1,99 @@
+Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    C:\\Users\\<you>/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    C:\\Users\\<you>/qnx800/target/qnx
+
+Options with non-default values:
+
+--root='yes'
+
+For full list of options, run "mkqnximage --options"
+/cygdrive/C//Users/<you>/qnx800/host/win64/x86_64/../../common/mkqnximage/qemu/stopimage: line 4: kill: (41884) - No such process
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Warning: Host file 'C:\\Users\\<you>/contests/2026-qnx-hackathon/vm-keys/vm_key.pub' missing.
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    C:\\Users\\<you>/qnx800/target/qnx
+
+Options with non-default values:
+
+--root='yes'
+
+For full list of options, run "mkqnximage --options"
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    C:\\Users\\<you>/qnx800/target/qnx
+
+Options with non-default values:
+
+--root='yes'
+
+For full list of options, run "mkqnximage --options"

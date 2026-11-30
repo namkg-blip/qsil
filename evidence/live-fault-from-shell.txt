@@ -1,0 +1,45 @@
+Live fault injection from the QNX shell during a run (QNX 8.0 x86_64 under QEMU, cruise controller, scenario 01_hill_hold).
+Each command is run with sh -c and followed by its exit status. The shell prints no message for a rejected write; the bus answers it with EINVAL (target/qnx/qsil_bus.c, io_write). Rejected: unknown fault type, non-numeric parameter, non-finite duration, fractional delay, 'clear' with arguments, unknown signal. Accepted: a valid command, also with leading spaces.
+
+$ echo "fault wheel_speed_r stuk 0" > /dev/qsil
+exit status 1
+$ echo "fault wheel_speed_r stuck banana" > /dev/qsil
+exit status 1
+$ echo "fault wheel_speed_r stuck 0 nan" > /dev/qsil
+exit status 1
+$ echo "fault wheel_speed_r delay 1.5" > /dev/qsil
+exit status 1
+$ echo "clear everything" > /dev/qsil
+exit status 1
+$ echo "fault no_such_signal stuck 0" > /dev/qsil
+exit status 1
+$ echo "   fault wheel_speed_r stuck 0" > /dev/qsil
+exit status 0
+$ cat /dev/qsil
+qsil-bus  QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64  port 7700  runs 5
+controller: cruise  state: RUNNING
+step 15492  t = 15.492 s  dt = 1.000 ms
+controller step time: mean 5.28 us  max 205.78 us  (15493 steps)
+inputs (sent -> seen by controller):
+  v_set                     25.0000 ->      25.0000
+  cc_enable                  1.0000 ->       1.0000
+  brake                      0.0000 ->       0.0000
+  wheel_speed_l             24.0535 ->      24.0535
+  wheel_speed_r             24.0535 ->       0.0000
+outputs:
+  torque_cmd                 0.0000
+  cc_active                  0.0000
+  sensor_fault               1.0000
+  v_est                     24.9381
+faults:
+  wheel_speed_r        stuck     14.329 s ..      inf s  param 0  shell  ACTIVE
+exit status 0
+
+=== runner ===
+[FAIL] Cruise holds speed over a 6% hill on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700): 35000 steps in 34.98 s, controller p99.9 20.0 us
+  CC-1a pass    steady state on flat road: max |plant.v - v_set| = 0.01994 (limit 0.5)
+  CC-1b fail    speed dip while climbing: max |plant.v - v_set| = 8.285 (limit 1.5)
+  CC-1c fail    steady state on the hill: max |plant.v - v_set| = 8.285 (limit 0.5)
+  CC-2 pass    torque request stays inside motor limits: torque_cmd in [0, 59.42] (allowed [-300, 300])
+  RT-1 info    worst-case controller step time under 200 us (20% of the 1 ms period): worst-case controller step time 205.8 us (limit 200 us); emulated target, timing not judged
+  report: runs\qnx-live-fault\report.html

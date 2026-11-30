@@ -1,0 +1,13 @@
+Recorded 2026-11-29 with the current bus (qsil-bus runs as qnxuser, uid 1000, after attaching /dev/qsil).
+$ uname -a
+QNX qsil-arm 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+$ getconf _CS_ARCHITECTURE
+aarch64le
+$ pidin -f aNU | grep -e qsil -e cruise -e thermal | grep -v grep   (pid, name, uid)
+35164182 qsil-bus                 1000 
+35184663 thermal                     0 
+$ ls -l /dev/qsil
+crw-rw----  1 root root 0,   1 2026-11-29 13:58 /dev/qsil
+$ cat /dev/qsil | head -2
+qsil-bus  QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le  port 7700  runs 0
+controller: thermal  state: waiting for host runner

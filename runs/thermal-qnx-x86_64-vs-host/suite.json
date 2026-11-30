@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "Battery cooling follows a heat step",
+    "file": "01_heat_step.toml",
+    "verdict": "pass",
+    "p999_us": 75.18,
+    "report": "runs/thermal-qnx-x86_64-vs-host/01_heat_step/qnx/report.html",
+    "b2b": "equivalent"
+  },
+  {
+    "scenario": "Thermistor wire breaks open",
+    "file": "02_ntc_open.toml",
+    "verdict": "pass",
+    "p999_us": 48.946,
+    "report": "runs/thermal-qnx-x86_64-vs-host/02_ntc_open/qnx/report.html",
+    "b2b": "equivalent"
+  }
+]

@@ -1,0 +1,74 @@
+[scenario]
+controller = "thermal"
+name = "Thermistor wire breaks open"
+requirement = "TH-2: An out-of-range thermistor reading lasting 100 ms shall latch sensor_fault, command full cooling and request derating within 120 ms."
+description = "At 60 s the thermistor circuit opens (resistance far above the valid range). A 40 ms glitch at 30 s must not latch the fault."
+dt = 0.01
+duration = 90.0
+
+[plant]
+model = "battery_thermal"
+[plant.params]
+t0 = 35.0
+
+[[drive]]
+t = 0.0
+t_set = 35.0
+enable = 1
+
+[[fault]]
+signal = "ntc_r"
+type = "stuck"
+start = 30.0
+end = 30.04
+value = 10000000.0
+
+[[fault]]
+signal = "ntc_r"
+type = "stuck"
+start = 60.0
+value = 10000000.0
+
+[[check]]
+id = "TH-2a"
+name = "40 ms glitch does not latch"
+type = "within"
+signal = "sensor_fault"
+lo = 0
+hi = 0
+to = 59.99
+
+[[check]]
+id = "TH-2b"
+name = "fault latched within 120 ms"
+type = "reaches"
+signal = "sensor_fault"
+value = 1
+after = 60.0
+within = 0.120
+
+[[check]]
+id = "TH-2c"
+name = "full cooling within 120 ms"
+type = "reaches"
+signal = "fan_duty"
+value = 1
+after = 60.0
+within = 0.120
+
+[[check]]
+id = "TH-2d"
+name = "derating requested within 120 ms"
+type = "reaches"
+signal = "derate"
+value = 1
+after = 60.0
+within = 0.120
+
+[[plot]]
+title = "Thermistor resistance seen by the controller [ohm]"
+signals = ["ntc_r@seen"]
+
+[[plot]]
+title = "Monitor and fan"
+signals = ["sensor_fault", "fan_duty", "derate"]

@@ -1,0 +1,7 @@
+$ slay -s INT stepclient
+$ pidin -p stepclient     (2 s after SIGINT)
+     pid tid name                         prio STATE          Blocked                     
+ 5308441   1 ./stepclient                  10r REPLY          5296152                     
+$ echo 1 > /dev/stepper
+$ pidin -p stepclient
+     pid tid name                         prio STATE          Blocked                     

@@ -1,0 +1,22 @@
+$ uname -a
+QNX qsil-target 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ cat /dev/stepper
+step 0, granted 0, client waiting
+$ echo 3 > /dev/stepper
+$ cat /dev/stepper
+step 3, granted 0, client waiting
+$ echo 2 > /dev/stepper
+$ cat /dev/stepper
+step 5, granted 0, client waiting
+$ cat /tmp/client.out
+step 1 (waited 1120.595 ms)
+step 2 (waited 0.154 ms)
+step 3 (waited 0.130 ms)
+step 4 (waited 3071.189 ms)
+step 5 (waited 0.407 ms)
+$ echo -1 > /dev/stepper
+exit status 1
+$ echo 3abc > /dev/stepper
+exit status 1
+$ cat /dev/stepper
+step 5, granted 0, client waiting

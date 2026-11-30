@@ -1,0 +1,68 @@
+{
+  "scenario": "Wheel-speed noise does not trip the monitor",
+  "scenario_file": "scenarios/cruise/03_sensor_noise_robust.toml",
+  "requirement": "SM-2: Sensor noise of +-0.4 m/s on one wheel shall not latch sensor_fault, and speed shall stay within 0.5 m/s of the set speed.",
+  "description": "Robustness: deterministic uniform noise of +-0.4 m/s on the right wheel-speed input from 5 s to 20 s.",
+  "target": "Windows host-reference-build (host (cruise))",
+  "target_os": "Windows host-reference-build",
+  "emulated": false,
+  "target_kind": "host",
+  "controller": "cruise",
+  "inputs": [
+    "v_set",
+    "cc_enable",
+    "brake",
+    "wheel_speed_l",
+    "wheel_speed_r"
+  ],
+  "outputs": [
+    "torque_cmd",
+    "cc_active",
+    "sensor_fault",
+    "v_est"
+  ],
+  "dt": 0.001,
+  "steps": 20000,
+  "faults": [
+    {
+      "signal": "wheel_speed_r",
+      "type": "noise",
+      "start": 5.0,
+      "end": 20.0,
+      "value": 0.4
+    }
+  ],
+  "checks": [
+    {
+      "id": "SM-2a",
+      "name": "no false alarm under noise",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "detail": "sensor_fault in [0, 0] (allowed [0, 0])"
+    },
+    {
+      "id": "SM-2b",
+      "name": "speed tracking under noise",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.0350328420997954,
+      "detail": "max |plant.v - v_set| = 0.03503 (limit 0.5)"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 0.0,
+    "median": 0.1,
+    "p99": 0.2,
+    "p999": 0.3,
+    "max": 0.5
+  },
+  "wall_seconds": 1.2220157999981893,
+  "steps_per_second": 16366.400499919588,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:15:55"
+}

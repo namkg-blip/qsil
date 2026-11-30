@@ -1,0 +1,2 @@
+C:\Program Files\qemu\qemu-system-aarch64.exe: unsupported machine type: "virt-4.2"
+Use -machine help to list supported machines

@@ -1,0 +1,8 @@
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -o stepper stepper.c      (stepper.c with: static int waiting = -1;)
+[no compiler output, exit status 0]
+
+(stepper built with: static int waiting = -1;)
+$ slay -s INT stepclient
+$ pidin -p stepclient     (2 s after SIGINT)
+     pid tid name                         prio STATE          Blocked                     
+ 9265177   1 ./stepclient                  10r REPLY          9252886                     

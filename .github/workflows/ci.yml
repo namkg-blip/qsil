@@ -1,0 +1,27 @@
+name: host tests
+
+# Host side only: GitHub's runners have no QNX SDP (it needs a license), so the
+# QNX builds and target runs are recorded in evidence/ instead.
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the host reference controllers
+        run: python tools/build.py host
+      - name: Unit tests and host suites
+        run: python -m unittest discover -s tests -v
+      - name: Quick start as in the README (pip install, qsil demo on the host)
+        run: |
+          python -m pip install -e .
+          qsil demo --no-open

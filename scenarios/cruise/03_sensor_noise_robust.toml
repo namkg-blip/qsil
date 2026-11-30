@@ -1,0 +1,51 @@
+[scenario]
+controller = "cruise"
+name = "Wheel-speed noise does not trip the monitor"
+requirement = "SM-2: Sensor noise of +-0.4 m/s on one wheel shall not latch sensor_fault, and speed shall stay within 0.5 m/s of the set speed."
+description = "Robustness: deterministic uniform noise of +-0.4 m/s on the right wheel-speed input from 5 s to 20 s."
+dt = 0.001
+duration = 20.0
+
+[plant]
+model = "vehicle"
+[plant.params]
+v0 = 25.0
+
+[[drive]]
+t = 0.0
+v_set = 25.0
+cc_enable = 1
+brake = 0
+
+[[fault]]
+signal = "wheel_speed_r"
+type = "noise"
+start = 5.0
+end = 20.0
+value = 0.4
+
+[[check]]
+id = "SM-2a"
+name = "no false alarm under noise"
+type = "within"
+signal = "sensor_fault"
+lo = 0
+hi = 0
+
+[[check]]
+id = "SM-2b"
+name = "speed tracking under noise"
+type = "track"
+signal = "plant.v"
+ref = "v_set"
+tol = 0.5
+from = 5.0
+to = 20.0
+
+[[plot]]
+title = "Right wheel speed: sent vs seen [m/s]"
+signals = ["wheel_speed_r", "wheel_speed_r@seen"]
+
+[[plot]]
+title = "Speed [m/s]"
+signals = ["v_set", "plant.v"]

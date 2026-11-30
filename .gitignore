@@ -1,0 +1,39 @@
+# build output (rebuild with tools/build.py)
+build/
+# codelab binaries built in place (see the codelab, step 8)
+examples/tutorial/stepper
+examples/tutorial/stepclient
+examples/tutorial/p[0-9]
+
+# development runs; the runs kept in the repository are listed in evidence/README.md
+runs/*
+!runs/cruise-qnx-x86_64-vs-host/
+!runs/cruise-qnx-aarch64-vs-host/
+!runs/thermal-qnx-x86_64-vs-host/
+!runs/thermal-qnx-aarch64-vs-host/
+!runs/thermal-qnx-aarch64-nofma-vs-host/
+!runs/aarch64-fma-default/
+!runs/qnx-float/
+!runs/qnx-live-fault/
+!runs/paced-qnx-x86_64/
+!runs/paced-qnx-aarch64le/
+# full traces are 2-12 MB each; reports, run.json and b2b.json are kept
+runs/**/trace.csv
+runs/**/controller.log
+# one full trace pair is kept so 'qsil compare' can be re-run on committed data
+!runs/thermal-qnx-aarch64-vs-host/02_ntc_open/qnx/trace.csv
+!runs/thermal-qnx-aarch64-vs-host/02_ntc_open/ref/trace.csv
+
+# never publish VM images, keys or target password files
+vm_key
+vm_key.pub
+*.pem
+qnx-vm*/
+local/
+output/
+
+__pycache__/
+*.pyc
+*.egg-info/
+*.gate.json
+*.gate.md

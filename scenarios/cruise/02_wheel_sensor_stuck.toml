@@ -1,0 +1,74 @@
+[scenario]
+controller = "cruise"
+name = "Left wheel-speed sensor sticks at zero"
+requirement = "SM-1: A wheel-speed disagreement above 1 m/s lasting 50 ms shall latch sensor_fault and leave cruise within 60 ms; torque shall then ramp to zero within 300 ms."
+description = "Fault injection: at 12 s the left wheel-speed input freezes at 0 m/s while the car keeps moving at 25 m/s."
+dt = 0.001
+duration = 16.0
+
+[plant]
+model = "vehicle"
+[plant.params]
+v0 = 25.0
+
+[[drive]]
+t = 0.0
+v_set = 25.0
+cc_enable = 1
+brake = 0
+
+[[fault]]
+signal = "wheel_speed_l"
+type = "stuck"
+start = 12.0
+value = 0.0
+
+[[check]]
+id = "SM-1a"
+name = "no false alarm before the fault"
+type = "within"
+signal = "sensor_fault"
+lo = 0
+hi = 0
+to = 11.999
+
+[[check]]
+id = "SM-1b"
+name = "fault latched within 60 ms"
+type = "reaches"
+signal = "sensor_fault"
+value = 1
+after = 12.0
+within = 0.060
+
+[[check]]
+id = "SM-1c"
+name = "cruise disengaged within 60 ms"
+type = "reaches"
+signal = "cc_active"
+op = "<="
+value = 0
+after = 12.0
+within = 0.060
+
+[[check]]
+id = "SM-1d"
+name = "torque ramps to zero within 300 ms of detection"
+type = "reaches"
+signal = "torque_cmd"
+op = "<="
+value = 0.0
+after = 12.05
+within = 0.300
+
+[[plot]]
+title = "Wheel speeds seen by the controller [m/s]"
+signals = ["wheel_speed_l@seen", "wheel_speed_r@seen", "plant.v"]
+
+[[plot]]
+title = "Torque request [N m]"
+signals = ["torque_cmd"]
+
+[[plot]]
+title = "Monitor state"
+signals = ["sensor_fault", "cc_active"]

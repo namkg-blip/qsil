@@ -1,0 +1,83 @@
+[scenario]
+controller = "cruise"
+name = "Cruise holds speed over a 6% hill"
+requirement = "CC-1: With cruise active, vehicle speed shall stay within 0.5 m/s of the set speed in steady state, and within 1.5 m/s while the road grade changes."
+description = "The car cruises at 25 m/s, climbs a 6% grade from 10 s to 25 s, then returns to flat road."
+dt = 0.001
+duration = 35.0
+
+[plant]
+model = "vehicle"
+[plant.params]
+v0 = 25.0
+
+[[drive]]
+t = 0.0
+v_set = 25.0
+cc_enable = 1
+brake = 0
+
+[[event]]
+t = 10.0
+grade = 0.06
+
+[[event]]
+t = 25.0
+grade = 0.0
+
+[[check]]
+id = "CC-1a"
+name = "steady state on flat road"
+type = "track"
+signal = "plant.v"
+ref = "v_set"
+tol = 0.5
+from = 5.0
+to = 10.0
+
+[[check]]
+id = "CC-1b"
+name = "speed dip while climbing"
+type = "track"
+signal = "plant.v"
+ref = "v_set"
+tol = 1.5
+from = 10.0
+to = 25.0
+
+[[check]]
+id = "CC-1c"
+name = "steady state on the hill"
+type = "track"
+signal = "plant.v"
+ref = "v_set"
+tol = 0.5
+from = 18.0
+to = 25.0
+
+[[check]]
+id = "CC-2"
+name = "torque request stays inside motor limits"
+type = "within"
+signal = "torque_cmd"
+lo = -300
+hi = 300
+
+[[check]]
+id = "RT-1"
+name = "worst-case controller step time under 200 us (20% of the 1 ms period)"
+type = "exec_time"
+max_us = 200
+targets = ["qnx"]
+
+[[plot]]
+title = "Speed [m/s]"
+signals = ["v_set", "plant.v", "v_est"]
+
+[[plot]]
+title = "Torque request [N m]"
+signals = ["torque_cmd"]
+
+[[plot]]
+title = "Road grade [-]"
+signals = ["plant.grade"]

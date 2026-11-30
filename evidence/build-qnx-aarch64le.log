@@ -1,0 +1,18 @@
+qcc -V
+cc: targets available in C:/Users/<you>/qnx800/host/win64/x86_64/etc/qcc:
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntoaarch64le_gpp
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntox86_64_gpp
+
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -std=gnu11 -Wall -O2 -ffp-contract=off -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\include -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx -c C:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common\qsil_link.c -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_link.harness.o
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -std=gnu11 -Wall -O2 -ffp-contract=off -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\include -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx -c C:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx\qsil_bus.c -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_bus.harness.o
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -std=gnu11 -Wall -O2 -ffp-contract=off -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\include -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx -c C:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx\qsil_qnx.c -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_qnx.harness.o
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\qsil-bus C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_bus.harness.o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_link.harness.o -lsocket -lm
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -std=gnu11 -Wall -O2 -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\include -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx -c C:\Users\<you>\contests\2026-qnx-hackathon\qsil\examples\cruise\cruise.c -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\cruise.ctrl.o
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\cruise C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\cruise.ctrl.o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_qnx.harness.o -lm
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -std=gnu11 -Wall -O2 -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\include -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\common -IC:\Users\<you>\contests\2026-qnx-hackathon\qsil\target\qnx -c C:\Users\<you>\contests\2026-qnx-hackathon\qsil\examples\thermal\thermal.c -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\thermal.ctrl.o
+C:/Users/<you>/qnx800/host/win64/x86_64/usr/bin\qcc.EXE -Vgcc_ntoaarch64le -o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\thermal C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\thermal.ctrl.o C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le\obj\qsil_qnx.harness.o -lm
+built into C:\Users\<you>\contests\2026-qnx-hackathon\qsil\build\qnx\aarch64le

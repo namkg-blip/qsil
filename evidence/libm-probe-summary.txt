@@ -1,0 +1,12 @@
+QNX 8.0 x86_64 libm vs Windows host (MinGW-w64 GCC 16.2, UCRT): differing results out of 20000 inputs: log 1213, exp 1847, sin 307, atan2 1733, pow 1991, sqrt 0
+    first log difference: input #10: host -0x1.00f788f1950b9p+2  QNX -0x1.00f788f1950b8p+2
+    first exp difference: input #19: host 0x1.066185c0964edp+0  QNX 0x1.066185c0964ecp+0
+    first sin difference: input #52: host 0x1.8f2501d01c69bp-5  QNX 0x1.8f2501d01c69cp-5
+    first atan2 difference: input #0: host 0x1.0e7b28f3b1e45p-7  QNX 0x1.0e7b28f3b1e44p-7
+    first pow difference: input #7: host 0x1.c89711b4a53e3p-11  QNX 0x1.c89711b4a53e4p-11
+QNX 8.0 aarch64le libm vs Windows host (MinGW-w64 GCC 16.2, UCRT): differing results out of 20000 inputs: log 1214, exp 1853, sin 574, atan2 1728, pow 1976, sqrt 0
+    first log difference: input #10: host -0x1.00f788f1950b9p+2  QNX -0x1.00f788f1950b8p+2
+    first exp difference: input #19: host 0x1.066185c0964edp+0  QNX 0x1.066185c0964ecp+0
+    first sin difference: input #1: host 0x1.77941e9ce2646p-7  QNX 0x1.77941e9ce2645p-7
+    first atan2 difference: input #0: host 0x1.0e7b28f3b1e45p-7  QNX 0x1.0e7b28f3b1e44p-7
+    first pow difference: input #7: host 0x1.c89711b4a53e3p-11  QNX 0x1.c89711b4a53e4p-11

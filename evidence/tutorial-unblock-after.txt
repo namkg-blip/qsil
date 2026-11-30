@@ -1,0 +1,5 @@
+$ slay -s INT stepclient
+$ pidin -p stepclient     (1 s after SIGINT)
+     pid tid name                         prio STATE          Blocked                     
+$ cat /dev/stepper
+step 5, granted 0, client running or none

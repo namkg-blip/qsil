@@ -1,0 +1,13 @@
+Recorded 2026-11-29 with the current bus (qsil-bus runs as qnxuser, uid 1000, after attaching /dev/qsil).
+$ uname -a
+QNX qsil-target 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ getconf _CS_ARCHITECTURE
+x86_64
+$ pidin -f aNU | grep -e qsil -e cruise -e thermal | grep -v grep   (pid, name, uid)
+45600791 qsil-bus                 1000 
+45621272 cruise                      0 
+$ ls -l /dev/qsil
+crw-rw----  1 root root 0,   1 2026-11-29 14:00 /dev/qsil
+$ cat /dev/qsil | head -2
+qsil-bus  QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64  port 7700  runs 0
+controller: cruise  state: waiting for host runner

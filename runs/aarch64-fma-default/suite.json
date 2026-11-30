@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "Cruise holds speed over a 6% hill",
+    "file": "01_hill_hold.toml",
+    "verdict": "pass",
+    "p999_us": 56.112,
+    "report": "runs\\suite-qnx-aarch64-vs-host\\01_hill_hold\\qnx\\report.html",
+    "b2b": "equivalent"
+  },
+  {
+    "scenario": "Left wheel-speed sensor sticks at zero",
+    "file": "02_wheel_sensor_stuck.toml",
+    "verdict": "pass",
+    "p999_us": 76.896,
+    "report": "runs\\suite-qnx-aarch64-vs-host\\02_wheel_sensor_stuck\\qnx\\report.html",
+    "b2b": "equivalent"
+  },
+  {
+    "scenario": "Wheel-speed noise does not trip the monitor",
+    "file": "03_sensor_noise_robust.toml",
+    "verdict": "pass",
+    "p999_us": 72.704,
+    "report": "runs\\suite-qnx-aarch64-vs-host\\03_sensor_noise_robust\\qnx\\report.html",
+    "b2b": "different"
+  },
+  {
+    "scenario": "Brake pedal cancels cruise",
+    "file": "04_brake_cancel.toml",
+    "verdict": "pass",
+    "p999_us": 86.704,
+    "report": "runs\\suite-qnx-aarch64-vs-host\\04_brake_cancel\\qnx\\report.html",
+    "b2b": "equivalent"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "controller": "cruise",
+  "period_us": 2000,
+  "steps": 5000,
+  "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "max_miss_pct": 1.0,
+  "finished": "2026-11-30T01:17:46",
+  "runs": [
+    {
+      "controller": "cruise",
+      "period_us": 2000,
+      "steps": 5000,
+      "late": 0,
+      "resp_us": {
+        "p50": 96.6,
+        "p90": 132.3,
+        "p99": 177.7,
+        "p999": 351.5,
+        "max": 619.2
+      },
+      "step_us": {
+        "p50": 4.6,
+        "p99": 9.2,
+        "max": 390.8
+      },
+      "pulses": 5013,
+      "not_ready": 13,
+      "interval_us": {
+        "mean": 2203.3,
+        "min": 29.5,
+        "max": 5535.8
+      },
+      "nominal_periods": 5522.7,
+      "released": 5000,
+      "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+      "label": "0 idle (reference only): controller priority 10r, period 2000 us, 5000 steps",
+      "miss_pct": 0.0,
+      "verdict": "info",
+      "released_pct": 90.53542651239431
+    },
+    {
+      "controller": "cruise",
+      "period_us": 2000,
+      "steps": 5000,
+      "late": 5,
+      "resp_us": {
+        "p50": 86.9,
+        "p90": 135.2,
+        "p99": 439.4,
+        "p999": 2087.3,
+        "max": 5148.6
+      },
+      "step_us": {
+        "p50": 4.8,
+        "p99": 10.0,
+        "max": 294.1
+      },
+      "pulses": 5018,
+      "not_ready": 18,
+      "interval_us": {
+        "mean": 2181.9,
+        "min": 23.0,
+        "max": 5108.2
+      },
+      "nominal_periods": 5474.3,
+      "released": 5000,
+      "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+      "label": "1 load below the controller (5r): controller priority 10r, period 2000 us, 5000 steps",
+      "miss_pct": 0.1,
+      "verdict": "pass",
+      "released_pct": 91.33587855981587
+    },
+    {
+      "controller": "cruise",
+      "period_us": 2000,
+      "steps": 5000,
+      "late": 3165,
+      "resp_us": {
+        "p50": 2107.8,
+        "p90": 4071.5,
+        "p99": 5528.4,
+        "p999": 9099.5,
+        "max": 9577.8
+      },
+      "step_us": {
+        "p50": 4.8,
+        "p99": 11.5,
+        "max": 34.1
+      },
+      "pulses": 9505,
+      "not_ready": 4505,
+      "interval_us": {
+        "mean": 2173.4,
+        "min": 11.9,
+        "max": 5047.8
+      },
+      "nominal_periods": 10329.1,
+      "released": 5000,
+      "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+      "label": "2 load at the controller's priority (10r): controller priority 10r, period 2000 us, 5000 steps",
+      "miss_pct": 63.3,
+      "verdict": "fail",
+      "released_pct": 48.40692799953529
+    },
+    {
+      "controller": "cruise",
+      "period_us": 2000,
+      "steps": 5000,
+      "late": 4,
+      "resp_us": {
+        "p50": 82.8,
+        "p90": 126.7,
+        "p99": 316.6,
+        "p999": 1839.8,
+        "max": 3105.8
+      },
+      "step_us": {
+        "p50": 4.4,
+        "p99": 8.0,
+        "max": 25.6
+      },
+      "pulses": 5018,
+      "not_ready": 18,
+      "interval_us": {
+        "mean": 2187.4,
+        "min": 23.2,
+        "max": 5456.9
+      },
+      "nominal_periods": 5488.1,
+      "released": 5000,
+      "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+      "label": "3 load at 10r, controller FIFO 20: controller priority 20f, period 2000 us, 5000 steps",
+      "miss_pct": 0.08,
+      "verdict": "pass",
+      "released_pct": 91.10621162150835
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "scenario": "Thermistor wire breaks open",
+  "a": {
+    "dir": "runs/thermal-qnx-x86_64-vs-host/02_ntc_open/ref",
+    "target": "Windows host-reference-build (host (thermal))",
+    "verdict": "pass"
+  },
+  "b": {
+    "dir": "runs/thermal-qnx-x86_64-vs-host/02_ntc_open/qnx",
+    "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)",
+    "verdict": "pass"
+  },
+  "tolerance": 0.0,
+  "ulp": 0,
+  "steps": [
+    9000,
+    9000
+  ],
+  "equivalent": true,
+  "signals": [
+    {
+      "signal": "fan_duty",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "t_est",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "derate",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "sensor_fault",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "ntc_r@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "t_set@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "enable@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    }
+  ]
+}

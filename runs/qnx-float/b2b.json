@@ -1,0 +1,130 @@
+{
+  "scenario": "Cruise holds speed over a 6% hill",
+  "a": {
+    "dir": "runs/cruise-qnx-x86_64-vs-host/01_hill_hold/ref",
+    "target": "Windows host-reference-build (host (cruise))",
+    "verdict": "pass"
+  },
+  "b": {
+    "dir": "runs/qnx-float",
+    "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)",
+    "verdict": "pass"
+  },
+  "tolerance": 0.0,
+  "ulp": 0,
+  "steps": [
+    35000,
+    35000
+  ],
+  "equivalent": false,
+  "signals": [
+    {
+      "signal": "torque_cmd",
+      "status": "diverges",
+      "max_abs_diff": 2.6671176442505384e-05,
+      "max_ulp": 8606557544,
+      "steps_not_bit_identical": 34999,
+      "nan_mismatch_steps": 0,
+      "first_step": 1,
+      "first_time": 0.001,
+      "a": 0.09092030266651258,
+      "b": 0.09092030266691609
+    },
+    {
+      "signal": "cc_active",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "sensor_fault",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "v_est",
+      "status": "diverges",
+      "max_abs_diff": 7.469024865258689e-08,
+      "max_ulp": 21023436,
+      "steps_not_bit_identical": 34985,
+      "nan_mismatch_steps": 0,
+      "first_step": 15,
+      "first_time": 0.015000000000000001,
+      "a": 24.99672123021382,
+      "b": 24.996721230213822
+    },
+    {
+      "signal": "v_set@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "cc_enable@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "brake@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "wheel_speed_l@seen",
+      "status": "diverges",
+      "max_abs_diff": 7.469024865258689e-08,
+      "max_ulp": 21023436,
+      "steps_not_bit_identical": 34985,
+      "nan_mismatch_steps": 0,
+      "first_step": 15,
+      "first_time": 0.015000000000000001,
+      "a": 24.99672123021382,
+      "b": 24.996721230213822
+    },
+    {
+      "signal": "wheel_speed_r@seen",
+      "status": "diverges",
+      "max_abs_diff": 7.469024865258689e-08,
+      "max_ulp": 21023436,
+      "steps_not_bit_identical": 34985,
+      "nan_mismatch_steps": 0,
+      "first_step": 15,
+      "first_time": 0.015000000000000001,
+      "a": 24.99672123021382,
+      "b": 24.996721230213822
+    }
+  ]
+}

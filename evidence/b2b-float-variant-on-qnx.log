@@ -1,0 +1,12 @@
+[DIFFERENT] back-to-back 'Cruise holds speed over a 6% hill' (bit-exact)
+  A: Windows host-reference-build (host (cruise))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)  (pass)
+  ! torque_cmd             first differs at step 1 (t=0.001 s): 0.09092030266651258 vs 0.09092030266691609; 34999 steps differ, max 8606557544 ulp, max |diff| 2.67e-05
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  ! v_est                  first differs at step 15 (t=0.015 s): 24.99672123021382 vs 24.996721230213822; 34985 steps differ, max 21023436 ulp, max |diff| 7.47e-08
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  ! wheel_speed_l@seen     first differs at step 15 (t=0.015 s): 24.99672123021382 vs 24.996721230213822; 34985 steps differ, max 21023436 ulp, max |diff| 7.47e-08
+  ! wheel_speed_r@seen     first differs at step 15 (t=0.015 s): 24.99672123021382 vs 24.996721230213822; 34985 steps differ, max 21023436 ulp, max |diff| 7.47e-08

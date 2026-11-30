@@ -1,0 +1,51 @@
+Paced runs on QNX 8.0 x86_64 under QEMU recorded 2026-11-29 BEFORE qsil paced asked Windows for 1 ms timer resolution, the other VM idle. Kept to show the emulator effect: pulse interval means of 4.8 to 15.4 ms for a 2 ms period (14.6 to 15.8 ms on aarch64le). Not used for the results.
+
+=== 0 idle (reference only): controller priority 10r, period 2000 us, 5000 steps
+qsil-bus: now running as qnxuser (uid 1000), path attach ability denied and locked
+qsil-bus: /dev/qsil-paced paced mode on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64, period 2000 us, 5000 steps, bus and pulse priority 30
+paced: target QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+paced: controller 'cruise', period 2000 us, 5000 steps released
+paced: deadline misses (response time > period): 0 of 5000 steps (0.00%)
+paced: response time (release to next request, measured by the bus) median 151.6 us, p99 356.5 us, max 883.0 us
+paced: controller step time (its own measure, from when it resumed) median 7.1 us, p99 19.7 us, max 457.0 us
+paced: timer: 5000 pulses delivered, 0 of them found the controller not ready (0.00%); interval mean 15408.2 us, min 2066.7 us, max 31802.8 us; 13.0% of the nominal 38521 periods released
+paced-json: {"controller": "cruise", "period_us": 2000, "steps": 5000, "late": 0, "resp_us": {"p50": 151.6, "p90": 227.6, "p99": 356.5, "p999": 651.0, "max": 883.0}, "step_us": {"p50": 7.1, "p99": 19.7, "max": 457.0}, "pulses": 5000, "not_ready": 0, "interval_us": {"mean": 15408.2, "min": 2066.7, "max": 31802.8}, "nominal_periods": 38520.6, "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+(load: 2 CPU-bound jobs at priority 5r, one per CPU)
+=== 1 load below the controller (5r): controller priority 10r, period 2000 us, 5000 steps
+qsil-bus: now running as qnxuser (uid 1000), path attach ability denied and locked
+qsil-bus: /dev/qsil-paced paced mode on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64, period 2000 us, 5000 steps, bus and pulse priority 30
+paced: target QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+paced: controller 'cruise', period 2000 us, 5000 steps released
+paced: deadline misses (response time > period): 6 of 5000 steps (0.12%)
+paced: response time (release to next request, measured by the bus) median 124.3 us, p99 671.8 us, max 9382.7 us
+paced: controller step time (its own measure, from when it resumed) median 6.2 us, p99 14.8 us, max 167.8 us
+paced: timer: 5016 pulses delivered, 16 of them found the controller not ready (0.32%); interval mean 4796.1 us, min 24.1 us, max 16838.3 us; 41.6% of the nominal 12029 periods released
+paced-json: {"controller": "cruise", "period_us": 2000, "steps": 5000, "late": 6, "resp_us": {"p50": 124.3, "p90": 187.5, "p99": 671.8, "p999": 2572.5, "max": 9382.7}, "step_us": {"p50": 6.2, "p99": 14.8, "max": 167.8}, "pulses": 5016, "not_ready": 16, "interval_us": {"mean": 4796.1, "min": 24.1, "max": 16838.3}, "nominal_periods": 12028.6, "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+(load: 2 CPU-bound jobs at priority 10r, one per CPU)
+=== 2 load at the controller's priority (10r): controller priority 10r, period 2000 us, 5000 steps
+qsil-bus: now running as qnxuser (uid 1000), path attach ability denied and locked
+qsil-bus: /dev/qsil-paced paced mode on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64, period 2000 us, 5000 steps, bus and pulse priority 30
+paced: target QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+paced: controller 'cruise', period 2000 us, 5000 steps released
+paced: deadline misses (response time > period): 3590 of 5000 steps (71.80%)
+paced: response time (release to next request, measured by the bus) median 15299.5 us, p99 30691.7 us, max 42751.7 us
+paced: controller step time (its own measure, from when it resumed) median 8.3 us, p99 18.7 us, max 58.2 us
+paced: timer: 8737 pulses delivered, 3737 of them found the controller not ready (42.77%); interval mean 12675.6 us, min 19.1 us, max 30391.7 us; 9.0% of the nominal 55373 periods released
+paced-json: {"controller": "cruise", "period_us": 2000, "steps": 5000, "late": 3590, "resp_us": {"p50": 15299.5, "p90": 16186.8, "p99": 30691.7, "p999": 32630.1, "max": 42751.7}, "step_us": {"p50": 8.3, "p99": 18.7, "max": 58.2}, "pulses": 8737, "not_ready": 3737, "interval_us": {"mean": 12675.6, "min": 19.1, "max": 30391.7}, "nominal_periods": 55373.2, "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+=== 3 load at 10r, controller FIFO 20: controller priority 20f, period 2000 us, 5000 steps
+qsil-bus: now running as qnxuser (uid 1000), path attach ability denied and locked
+qsil-bus: /dev/qsil-paced paced mode on QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64, period 2000 us, 5000 steps, bus and pulse priority 30
+paced: target QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+paced: controller 'cruise', period 2000 us, 5000 steps released
+paced: deadline misses (response time > period): 12 of 5000 steps (0.24%)
+paced: response time (release to next request, measured by the bus) median 153.4 us, p99 786.5 us, max 10565.2 us
+paced: controller step time (its own measure, from when it resumed) median 8.5 us, p99 20.2 us, max 237.9 us
+paced: timer: 5002 pulses delivered, 2 of them found the controller not ready (0.04%); interval mean 14073.9 us, min 1113.4 us, max 31840.2 us; 14.2% of the nominal 35199 periods released
+paced-json: {"controller": "cruise", "period_us": 2000, "steps": 5000, "late": 12, "resp_us": {"p50": 153.4, "p90": 235.5, "p99": 786.5, "p999": 7131.0, "max": 10565.2}, "step_us": {"p50": 8.5, "p99": 20.2, "max": 237.9}, "pulses": 5002, "not_ready": 2, "interval_us": {"mean": 14073.9, "min": 1113.4, "max": 31840.2}, "nominal_periods": 35198.7, "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"}
+
+PACED SUMMARY
+  INFO  0 idle (reference only): controller priority 10r, period 2000 us, 5000 steps: 0 of 5000 steps late (0.00%), response p50 152 us, p99 356 us, 13.0% of nominal periods released
+  PASS  1 load below the controller (5r): controller priority 10r, period 2000 us, 5000 steps: 6 of 5000 steps late (0.12%), response p50 124 us, p99 672 us, 41.6% of nominal periods released
+  FAIL  2 load at the controller's priority (10r): controller priority 10r, period 2000 us, 5000 steps: 3590 of 5000 steps late (71.80%), response p50 15300 us, p99 30692 us, 9.0% of nominal periods released
+  PASS  3 load at 10r, controller FIFO 20: controller priority 20f, period 2000 us, 5000 steps: 12 of 5000 steps late (0.24%), response p50 153 us, p99 786 us, 14.2% of nominal periods released
+  report: runs\paced-qnx-x86_64\report.html

@@ -1,0 +1,12 @@
+[EQUIVALENT] back-to-back 'Wheel-speed noise does not trip the monitor' (tolerance 0)
+  A: Windows host-reference-build (host (cruise.exe))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt (qsil-bus @ 127.0.0.1:7701)  (pass)
+  = torque_cmd             bit-identical
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  = v_est                  bit-identical
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  = wheel_speed_l@seen     bit-identical
+  = wheel_speed_r@seen     bit-identical

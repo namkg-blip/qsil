@@ -1,0 +1,88 @@
+### 01_heat_step --ulp 32
+[DIFFERENT] back-to-back 'Battery cooling follows a heat step' (32 ulp)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ! fan_duty               first differs at step 2248 (t=22.480 s): 6.82462391649409e-05 vs 6.824623916316312e-05; 37516 steps differ, max 131177 ulp, max |diff| 2.53e-14
+  ~ t_est                  within tolerance (34548 steps differ, max 12 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (3681 steps differ, max 26 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 01_heat_step --tol 1e-12
+[DIFFERENT] back-to-back 'Battery cooling follows a heat step' (abs 1e-12)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (37516 steps differ, max 131177 ulp)
+  ~ t_est                  within tolerance (34548 steps differ, max 12 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ! ntc_r@seen             first differs at step 3616 (t=36.160 s): 6372.279134170765 vs 6372.279134170755; 3681 steps differ, max 26 ulp, max |diff| 2.36e-11
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 01_heat_step --tol 1e-12 --ulp 32
+[EQUIVALENT] back-to-back 'Battery cooling follows a heat step' (abs 1e-12 or 32 ulp)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (37516 steps differ, max 131177 ulp)
+  ~ t_est                  within tolerance (34548 steps differ, max 12 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (3681 steps differ, max 26 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 01_heat_step --tol 1e-10
+[EQUIVALENT] back-to-back 'Battery cooling follows a heat step' (abs 1e-10)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (37516 steps differ, max 131177 ulp)
+  ~ t_est                  within tolerance (34548 steps differ, max 12 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (3681 steps differ, max 26 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 02_ntc_open --ulp 32
+[DIFFERENT] back-to-back 'Thermistor wire breaks open' (32 ulp)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ! fan_duty               first differs at step 1 (t=0.010 s): 2.229431372019519e-06 vs 2.2294313737972973e-06; 5998 steps differ, max 4197660 ulp, max |diff| 1.6e-14
+  ~ t_est                  within tolerance (8124 steps differ, max 9 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (291 steps differ, max 25 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 02_ntc_open --tol 1e-12
+[DIFFERENT] back-to-back 'Thermistor wire breaks open' (abs 1e-12)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (5998 steps differ, max 4197660 ulp)
+  ~ t_est                  within tolerance (8124 steps differ, max 9 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ! ntc_r@seen             first differs at step 583 (t=5.830 s): 6440.083630538036 vs 6440.083630538025; 291 steps differ, max 25 ulp, max |diff| 2.27e-11
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 02_ntc_open --tol 1e-12 --ulp 32
+[EQUIVALENT] back-to-back 'Thermistor wire breaks open' (abs 1e-12 or 32 ulp)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (5998 steps differ, max 4197660 ulp)
+  ~ t_est                  within tolerance (8124 steps differ, max 9 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (291 steps differ, max 25 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical
+### 02_ntc_open --tol 1e-10
+[EQUIVALENT] back-to-back 'Thermistor wire breaks open' (abs 1e-10)
+  A: Windows host-reference-build (host (thermal))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  ~ fan_duty               within tolerance (5998 steps differ, max 4197660 ulp)
+  ~ t_est                  within tolerance (8124 steps differ, max 9 ulp)
+  = derate                 bit-identical
+  = sensor_fault           bit-identical
+  ~ ntc_r@seen             within tolerance (291 steps differ, max 25 ulp)
+  = t_set@seen             bit-identical
+  = enable@seen            bit-identical

@@ -1,0 +1,83 @@
+{
+  "scenario": "Cruise holds speed over a 6% hill",
+  "scenario_file": "scenarios/cruise/01_hill_hold.toml",
+  "requirement": "CC-1: With cruise active, vehicle speed shall stay within 0.5 m/s of the set speed in steady state, and within 1.5 m/s while the road grade changes.",
+  "description": "The car cruises at 25 m/s, climbs a 6% grade from 10 s to 25 s, then returns to flat road.",
+  "target": "Windows host-reference-build (host (cruise))",
+  "target_os": "Windows host-reference-build",
+  "emulated": false,
+  "target_kind": "host",
+  "controller": "cruise",
+  "inputs": [
+    "v_set",
+    "cc_enable",
+    "brake",
+    "wheel_speed_l",
+    "wheel_speed_r"
+  ],
+  "outputs": [
+    "torque_cmd",
+    "cc_active",
+    "sensor_fault",
+    "v_est"
+  ],
+  "dt": 0.001,
+  "steps": 35000,
+  "faults": [],
+  "checks": [
+    {
+      "id": "CC-1a",
+      "name": "steady state on flat road",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.019937667674401638,
+      "detail": "max |plant.v - v_set| = 0.01994 (limit 0.5)"
+    },
+    {
+      "id": "CC-1b",
+      "name": "speed dip while climbing",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.10580201891077579,
+      "detail": "max |plant.v - v_set| = 0.1058 (limit 1.5)"
+    },
+    {
+      "id": "CC-1c",
+      "name": "steady state on the hill",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.03516312149081102,
+      "detail": "max |plant.v - v_set| = 0.03516 (limit 0.5)"
+    },
+    {
+      "id": "CC-2",
+      "name": "torque request stays inside motor limits",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        59.422049815172635
+      ],
+      "detail": "torque_cmd in [0, 59.42] (allowed [-300, 300])"
+    },
+    {
+      "id": "RT-1",
+      "name": "worst-case controller step time under 200 us (20% of the 1 ms period)",
+      "type": "exec_time",
+      "status": "skipped",
+      "detail": "only evaluated on qnx"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 0.0,
+    "median": 0.1,
+    "p99": 0.2,
+    "p999": 0.3,
+    "max": 8.5
+  },
+  "wall_seconds": 2.1335470999911195,
+  "steps_per_second": 16404.606207261928,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:12:53"
+}

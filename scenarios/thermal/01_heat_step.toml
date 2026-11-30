@@ -1,0 +1,65 @@
+[scenario]
+controller = "thermal"
+name = "Battery cooling follows a heat step"
+requirement = "TH-1: The coolant temperature shall stay within 1.0 degC of the 35 degC target in steady state, and the fan command shall stay within 0..1."
+description = "Heat input rises from 150 W to 280 W at 120 s. The controller converts the thermistor resistance with libm log() on every 10 ms step."
+dt = 0.01
+duration = 400.0
+
+[plant]
+model = "battery_thermal"
+[plant.params]
+t0 = 34.0
+
+[[drive]]
+t = 0.0
+t_set = 35.0
+enable = 1
+
+[[event]]
+t = 120.0
+heat_w = 280.0
+
+[[check]]
+id = "TH-1a"
+name = "steady state before the step"
+type = "track"
+signal = "plant.t"
+ref = "t_set"
+tol = 1.0
+from = 90.0
+to = 120.0
+
+[[check]]
+id = "TH-1b"
+name = "steady state after the step"
+type = "track"
+signal = "plant.t"
+ref = "t_set"
+tol = 1.0
+from = 330.0
+to = 400.0
+
+[[check]]
+id = "TH-1c"
+name = "fan command within 0..1"
+type = "within"
+signal = "fan_duty"
+lo = 0
+hi = 1
+
+[[check]]
+id = "TH-1d"
+name = "no derating"
+type = "within"
+signal = "derate"
+lo = 0
+hi = 0
+
+[[plot]]
+title = "Temperature [degC]"
+signals = ["t_set", "plant.t", "t_est"]
+
+[[plot]]
+title = "Fan duty [-]"
+signals = ["fan_duty"]

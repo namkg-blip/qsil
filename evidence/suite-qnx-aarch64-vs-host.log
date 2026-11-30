@@ -1,0 +1,71 @@
+[PASS] Cruise holds speed over a 6% hill on QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701): 35000 steps in 38.22 s, controller p99.9 39.5 us
+  CC-1a pass    steady state on flat road: max |plant.v - v_set| = 0.01994 (limit 0.5)
+  CC-1b pass    speed dip while climbing: max |plant.v - v_set| = 0.1058 (limit 1.5)
+  CC-1c pass    steady state on the hill: max |plant.v - v_set| = 0.03516 (limit 0.5)
+  CC-2 pass    torque request stays inside motor limits: torque_cmd in [0, 59.42] (allowed [-300, 300])
+  RT-1 info    worst-case controller step time under 200 us (20% of the 1 ms period): worst-case controller step time 768.1 us (limit 200 us); emulated target, timing not judged
+[EQUIVALENT] back-to-back 'Cruise holds speed over a 6% hill' (bit-exact)
+  A: Windows host-reference-build (host (cruise))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  = torque_cmd             bit-identical
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  = v_est                  bit-identical
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  = wheel_speed_l@seen     bit-identical
+  = wheel_speed_r@seen     bit-identical
+[PASS] Left wheel-speed sensor sticks at zero on QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701): 16000 steps in 18.18 s, controller p99.9 36.3 us
+  SM-1a pass    no false alarm before the fault: sensor_fault in [0, 0] (allowed [0, 0])
+  SM-1b pass    fault latched within 60 ms: sensor_fault >= 1 50.0 ms after t=12 s (limit 60 ms)
+  SM-1c pass    cruise disengaged within 60 ms: cc_active <= 0 50.0 ms after t=12 s (limit 60 ms)
+  SM-1d pass    torque ramps to zero within 300 ms of detection: torque_cmd <= 0 10.0 ms after t=12.05 s (limit 300 ms)
+[EQUIVALENT] back-to-back 'Left wheel-speed sensor sticks at zero' (bit-exact)
+  A: Windows host-reference-build (host (cruise))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  = torque_cmd             bit-identical
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  = v_est                  bit-identical
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  = wheel_speed_l@seen     bit-identical
+  = wheel_speed_r@seen     bit-identical
+[PASS] Wheel-speed noise does not trip the monitor on QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701): 20000 steps in 21.38 s, controller p99.9 36.0 us
+  SM-2a pass    no false alarm under noise: sensor_fault in [0, 0] (allowed [0, 0])
+  SM-2b pass    speed tracking under noise: max |plant.v - v_set| = 0.03503 (limit 0.5)
+[EQUIVALENT] back-to-back 'Wheel-speed noise does not trip the monitor' (bit-exact)
+  A: Windows host-reference-build (host (cruise))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  = torque_cmd             bit-identical
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  = v_est                  bit-identical
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  = wheel_speed_l@seen     bit-identical
+  = wheel_speed_r@seen     bit-identical
+[PASS] Brake pedal cancels cruise on QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701): 12000 steps in 13.66 s, controller p99.9 34.2 us
+  CC-3a pass    cruise off within one period: cc_active <= 0 0.0 ms after t=8 s (limit 1 ms)
+  CC-3b pass    torque at zero within 300 ms: torque_cmd <= 0 10.0 ms after t=8 s (limit 300 ms)
+[EQUIVALENT] back-to-back 'Brake pedal cancels cruise' (bit-exact)
+  A: Windows host-reference-build (host (cruise))  (pass)
+  B: QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)  (pass)
+  = torque_cmd             bit-identical
+  = cc_active              bit-identical
+  = sensor_fault           bit-identical
+  = v_est                  bit-identical
+  = v_set@seen             bit-identical
+  = cc_enable@seen         bit-identical
+  = brake@seen             bit-identical
+  = wheel_speed_l@seen     bit-identical
+  = wheel_speed_r@seen     bit-identical
+
+SUITE SUMMARY
+  PASS  Cruise holds speed over a 6% hill  b2b equivalent
+  PASS  Left wheel-speed sensor sticks at zero  b2b equivalent
+  PASS  Wheel-speed noise does not trip the monitor  b2b equivalent
+  PASS  Brake pedal cancels cruise  b2b equivalent

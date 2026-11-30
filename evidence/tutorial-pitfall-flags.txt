@@ -1,0 +1,43 @@
+Codelab pitfall flags, recorded 2026-11-30 on QNX 8.0 x86_64 under QEMU with the frozen build (script at the end).
+Each build of examples/tutorial/stepper.c runs: cat; echo 3; cat; then SIGINT to the waiting stepclient and pidin 2 s later (a line = client still REPLY-blocked).
+stepper = fixed build; p1/p2/p3 = built with -DPITFALL_1/2/3. The p3 build also prints receive IDs on stderr, not kept here (see tutorial-int-rcvid-values.txt).
+
+Build (in examples/tutorial, QNX SDP 8.0 qcc 12.2.0, all in one command line; its whole output follows):
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -o stepper stepper.c
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -o stepclient stepclient.c
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -DPITFALL_1 -o p1 stepper.c
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -DPITFALL_2 -o p2 stepper.c
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -DPITFALL_3 -o p3 stepper.c
+(no compiler output)
+
+Run on the target:
+=== stepper ===
+step 0, granted 0, client waiting
+step 3, granted 0, client waiting
+=== p1 ===
+step 0, granted 0, client waiting
+step 0, granted 3, client running or none
+63655959   1 ./stepclient                  10r REPLY          63643669
+=== p2 ===
+step 0, granted 0, client waiting
+step 3, granted 0, client waiting
+63754263   1 ./stepclient                  10r REPLY          63741973
+=== p3 ===
+step 0, granted 0, client waiting
+step 3, granted 0, client waiting
+63852567   1 ./stepclient                  10r REPLY          63840277
+
+p1 also stays blocked after SIGINT: the close of cat/echo forgot its receive ID, so io_unblock no longer recognises it.
+
+Script (run on the target in /tmp with the five binaries copied there):
+cd /tmp; chmod +x stepper stepclient p1 p2 p3
+for v in stepper p1 p2 p3; do
+  echo "=== $v ==="
+  ./$v & SP=$!; sleep 1
+  ./stepclient > /tmp/client.out & sleep 1
+  cat /dev/stepper; echo 3 > /dev/stepper; cat /dev/stepper
+  slay -s INT stepclient >/dev/null 2>&1; sleep 2
+  pidin -p stepclient | tail -n +2
+  slay -f stepclient >/dev/null 2>&1; kill $SP; sleep 1
+done
+rm -f /tmp/p1 /tmp/p2 /tmp/p3 /tmp/client.out

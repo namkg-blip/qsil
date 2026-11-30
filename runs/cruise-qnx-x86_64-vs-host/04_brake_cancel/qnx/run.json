@@ -1,0 +1,57 @@
+{
+  "scenario": "Brake pedal cancels cruise",
+  "scenario_file": "scenarios/cruise/04_brake_cancel.toml",
+  "requirement": "CC-3: Pressing the brake shall leave cruise within one control period and torque shall reach zero within 300 ms.",
+  "description": "The driver touches the brake at 8 s.",
+  "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)",
+  "target_os": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "emulated": true,
+  "target_kind": "qnx",
+  "controller": "cruise",
+  "inputs": [
+    "v_set",
+    "cc_enable",
+    "brake",
+    "wheel_speed_l",
+    "wheel_speed_r"
+  ],
+  "outputs": [
+    "torque_cmd",
+    "cc_active",
+    "sensor_fault",
+    "v_est"
+  ],
+  "dt": 0.001,
+  "steps": 12000,
+  "faults": [],
+  "checks": [
+    {
+      "id": "CC-3a",
+      "name": "cruise off within one period",
+      "type": "reaches",
+      "status": "pass",
+      "measured": 0.0,
+      "detail": "cc_active <= 0 0.0 ms after t=8 s (limit 1 ms)"
+    },
+    {
+      "id": "CC-3b",
+      "name": "torque at zero within 300 ms",
+      "type": "reaches",
+      "status": "pass",
+      "measured": 0.009999999999999787,
+      "detail": "torque_cmd <= 0 10.0 ms after t=8 s (limit 300 ms)"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 3.686,
+    "median": 4.62,
+    "p99": 8.942,
+    "p999": 17.391,
+    "max": 123.491
+  },
+  "wall_seconds": 11.931927400000859,
+  "steps_per_second": 1005.7050799688185,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:13:50"
+}

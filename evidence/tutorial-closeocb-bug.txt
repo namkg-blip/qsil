@@ -1,0 +1,6 @@
+$ cat /dev/stepper
+step 0, granted 0, client waiting
+$ echo 3 > /dev/stepper
+$ cat /dev/stepper
+step 0, granted 3, client running or none
+$ cat /tmp/client.out

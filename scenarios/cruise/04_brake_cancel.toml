@@ -1,0 +1,50 @@
+[scenario]
+controller = "cruise"
+name = "Brake pedal cancels cruise"
+requirement = "CC-3: Pressing the brake shall leave cruise within one control period and torque shall reach zero within 300 ms."
+description = "The driver touches the brake at 8 s."
+dt = 0.001
+duration = 12.0
+
+[plant]
+model = "vehicle"
+[plant.params]
+v0 = 25.0
+
+[[drive]]
+t = 0.0
+v_set = 25.0
+cc_enable = 1
+brake = 0
+
+[[drive]]
+t = 8.0
+brake = 1
+
+[[check]]
+id = "CC-3a"
+name = "cruise off within one period"
+type = "reaches"
+signal = "cc_active"
+op = "<="
+value = 0
+after = 8.0
+within = 0.001
+
+[[check]]
+id = "CC-3b"
+name = "torque at zero within 300 ms"
+type = "reaches"
+signal = "torque_cmd"
+op = "<="
+value = 0.0
+after = 8.0
+within = 0.300
+
+[[plot]]
+title = "Driver inputs"
+signals = ["brake", "cc_active"]
+
+[[plot]]
+title = "Torque request [N m]"
+signals = ["torque_cmd"]

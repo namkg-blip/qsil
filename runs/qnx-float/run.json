@@ -1,0 +1,84 @@
+{
+  "scenario": "Cruise holds speed over a 6% hill",
+  "scenario_file": "scenarios/cruise/01_hill_hold.toml",
+  "requirement": "CC-1: With cruise active, vehicle speed shall stay within 0.5 m/s of the set speed in steady state, and within 1.5 m/s while the road grade changes.",
+  "description": "The car cruises at 25 m/s, climbs a 6% grade from 10 s to 25 s, then returns to flat road.",
+  "target": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64 (qsil-bus @ 127.0.0.1:7700)",
+  "target_os": "QNX 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+  "emulated": true,
+  "target_kind": "qnx",
+  "controller": "cruise",
+  "inputs": [
+    "v_set",
+    "cc_enable",
+    "brake",
+    "wheel_speed_l",
+    "wheel_speed_r"
+  ],
+  "outputs": [
+    "torque_cmd",
+    "cc_active",
+    "sensor_fault",
+    "v_est"
+  ],
+  "dt": 0.001,
+  "steps": 35000,
+  "faults": [],
+  "checks": [
+    {
+      "id": "CC-1a",
+      "name": "steady state on flat road",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.019937677591677527,
+      "detail": "max |plant.v - v_set| = 0.01994 (limit 0.5)"
+    },
+    {
+      "id": "CC-1b",
+      "name": "speed dip while climbing",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.10580203478588501,
+      "detail": "max |plant.v - v_set| = 0.1058 (limit 1.5)"
+    },
+    {
+      "id": "CC-1c",
+      "name": "steady state on the hill",
+      "type": "track",
+      "status": "pass",
+      "measured": 0.03516315459595276,
+      "detail": "max |plant.v - v_set| = 0.03516 (limit 0.5)"
+    },
+    {
+      "id": "CC-2",
+      "name": "torque request stays inside motor limits",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        59.422052662388296
+      ],
+      "detail": "torque_cmd in [0, 59.42] (allowed [-300, 300])"
+    },
+    {
+      "id": "RT-1",
+      "name": "worst-case controller step time under 200 us (20% of the 1 ms period)",
+      "type": "exec_time",
+      "status": "info",
+      "measured": 612.168,
+      "detail": "worst-case controller step time 612.2 us (limit 200 us); emulated target, timing not judged"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 3.957,
+    "median": 5.063,
+    "p99": 9.142,
+    "p999": 57.598,
+    "max": 612.168
+  },
+  "wall_seconds": 34.50852980000491,
+  "steps_per_second": 1014.241991845014,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:15:36"
+}

@@ -1,0 +1,88 @@
+{
+  "scenario": "Thermistor wire breaks open",
+  "scenario_file": "scenarios/thermal/02_ntc_open.toml",
+  "requirement": "TH-2: An out-of-range thermistor reading lasting 100 ms shall latch sensor_fault, command full cooling and request derating within 120 ms.",
+  "description": "At 60 s the thermistor circuit opens (resistance far above the valid range). A 40 ms glitch at 30 s must not latch the fault.",
+  "target": "QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)",
+  "target_os": "QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le",
+  "emulated": true,
+  "target_kind": "qnx",
+  "controller": "thermal",
+  "inputs": [
+    "ntc_r",
+    "t_set",
+    "enable"
+  ],
+  "outputs": [
+    "fan_duty",
+    "t_est",
+    "derate",
+    "sensor_fault"
+  ],
+  "dt": 0.01,
+  "steps": 9000,
+  "faults": [
+    {
+      "signal": "ntc_r",
+      "type": "stuck",
+      "start": 30.0,
+      "end": 30.04,
+      "value": 10000000.0
+    },
+    {
+      "signal": "ntc_r",
+      "type": "stuck",
+      "start": 60.0,
+      "value": 10000000.0
+    }
+  ],
+  "checks": [
+    {
+      "id": "TH-2a",
+      "name": "40 ms glitch does not latch",
+      "type": "within",
+      "status": "pass",
+      "measured": [
+        0.0,
+        0.0
+      ],
+      "detail": "sensor_fault in [0, 0] (allowed [0, 0])"
+    },
+    {
+      "id": "TH-2b",
+      "name": "fault latched within 120 ms",
+      "type": "reaches",
+      "status": "pass",
+      "measured": 0.10000000000000142,
+      "detail": "sensor_fault >= 1 100.0 ms after t=60 s (limit 120 ms)"
+    },
+    {
+      "id": "TH-2c",
+      "name": "full cooling within 120 ms",
+      "type": "reaches",
+      "status": "pass",
+      "measured": 0.10000000000000142,
+      "detail": "fan_duty >= 1 100.0 ms after t=60 s (limit 120 ms)"
+    },
+    {
+      "id": "TH-2d",
+      "name": "derating requested within 120 ms",
+      "type": "reaches",
+      "status": "pass",
+      "measured": 0.10000000000000142,
+      "detail": "derate >= 1 100.0 ms after t=60 s (limit 120 ms)"
+    }
+  ],
+  "verdict": "pass",
+  "exec_us": {
+    "min": 4.192,
+    "median": 7.296,
+    "p99": 20.8,
+    "p999": 55.408,
+    "max": 182.0
+  },
+  "wall_seconds": 10.405429100006586,
+  "steps_per_second": 864.9330953582975,
+  "host": "Windows 11 / Python 3.12.10",
+  "finished": "2026-11-30T01:14:20"
+}

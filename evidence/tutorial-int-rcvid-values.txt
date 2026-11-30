@@ -1,0 +1,24 @@
+Codelab pitfall 3, receive IDs printed by the -DPITFALL_3 build, recorded 2026-11-30 on QNX 8.0 x86_64 under QEMU with the frozen build.
+The -DPITFALL_3 build stores the receive ID in an int and prints it in io_msg() and io_unblock() (stderr).
+
+$ qcc -Vgcc_ntox86_64 -Wall -O2 -DPITFALL_3 -o p3 stepper.c
+(no compiler output, see tutorial-pitfall-flags.txt)
+
+On the target:
+$ ./p3 2>/tmp/p3.err &
+$ ./stepclient > /tmp/client.out &
+$ echo 2 > /dev/stepper
+$ slay -s INT stepclient; sleep 2; pidin -p stepclient | tail -n +2
+64036886   1 ./stepclient                  10r REPLY          64024597
+$ cat /tmp/client.out
+step 1 (waited 1009.442 ms)
+step 2 (waited 6.460 ms)
+$ cat /tmp/p3.err
+io_msg: ctp->rcvid 0x4001000100000001 stored as int 0x1
+io_msg: ctp->rcvid 0x4008000100000001 stored as int 0x1
+io_msg: ctp->rcvid 0x4009000100000001 stored as int 0x1
+io_unblock: ctp->rcvid 0x4009000100000001, waiting (int) 0x1, equal 0
+
+The receive ID uses the upper 32 bits; in an int only 0x1 is left, so the unblock handler never recognises its client.
+In this run MsgReply() with the truncated value still reached the client (client.out shows steps 1 and 2), which is why
+only the unblock path broke. That is an observation on this build, not documented behaviour: keep the rcvid_t.

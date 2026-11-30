@@ -1,0 +1,106 @@
+{
+  "scenario": "Thermistor wire breaks open",
+  "a": {
+    "dir": "runs/thermal-qnx-aarch64-vs-host/02_ntc_open/ref",
+    "target": "Windows host-reference-build (host (thermal))",
+    "verdict": "pass"
+  },
+  "b": {
+    "dir": "runs/thermal-qnx-aarch64-vs-host/02_ntc_open/qnx",
+    "target": "QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le (qsil-bus @ 127.0.0.1:7701)",
+    "verdict": "pass"
+  },
+  "tolerance": 0.0,
+  "ulp": 0,
+  "steps": [
+    9000,
+    9000
+  ],
+  "equivalent": false,
+  "signals": [
+    {
+      "signal": "fan_duty",
+      "status": "diverges",
+      "max_abs_diff": 1.5987211554602254e-14,
+      "max_ulp": 4197660,
+      "steps_not_bit_identical": 5998,
+      "nan_mismatch_steps": 0,
+      "first_step": 1,
+      "first_time": 0.01,
+      "a": 2.229431372019519e-06,
+      "b": 2.2294313737972973e-06
+    },
+    {
+      "signal": "t_est",
+      "status": "diverges",
+      "max_abs_diff": 6.394884621840902e-14,
+      "max_ulp": 9,
+      "steps_not_bit_identical": 8124,
+      "nan_mismatch_steps": 0,
+      "first_step": 1,
+      "first_time": 0.01,
+      "a": 35.00000891059701,
+      "b": 35.00000891059702
+    },
+    {
+      "signal": "derate",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "sensor_fault",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "ntc_r@seen",
+      "status": "diverges",
+      "max_abs_diff": 2.2737367544323206e-11,
+      "max_ulp": 25,
+      "steps_not_bit_identical": 291,
+      "nan_mismatch_steps": 0,
+      "first_step": 583,
+      "first_time": 5.83,
+      "a": 6440.083630538036,
+      "b": 6440.083630538025
+    },
+    {
+      "signal": "t_set@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    },
+    {
+      "signal": "enable@seen",
+      "status": "identical",
+      "max_abs_diff": 0.0,
+      "max_ulp": 0,
+      "steps_not_bit_identical": 0,
+      "nan_mismatch_steps": 0,
+      "first_step": null,
+      "first_time": null,
+      "a": null,
+      "b": null
+    }
+  ]
+}
