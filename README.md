@@ -38,7 +38,7 @@ These are measured with the toolchain, C library and OS a QNX product would use 
 ```
 
 1. The controller declares its signals with `qsil_input()` / `qsil_output()` and loops on `qsil_step()` (see [`target/include/qsil.h`](target/include/qsil.h)). Existing code needs this thin wrapper; after that the controller source is identical for the host and the QNX build.
-2. On QNX, `qsil_step()` is one `MsgSend()` on the `/dev/qsil` file descriptor with an `_IO_MSG` header. The message carries the outputs of the finished step. The bus returns `_RESMGR_NOREPLY`, and its link thread answers with `MsgReply()` when the runner delivers the next inputs.
+2. On QNX, after the first call registers the controller, each `qsil_step()` is one `MsgSend()` on the `/dev/qsil` file descriptor with an `_IO_MSG` header. The message carries the outputs of the finished step. The bus returns `_RESMGR_NOREPLY`, and its link thread answers with `MsgReply()` when the runner delivers the next inputs.
 3. Values cross the TCP link as C99 hex floats, so they are exact (NaN is sent as plain `nan`).
 4. Fault injection is shared C code ([`target/common/qsil_link.c`](target/common/qsil_link.c)) used by the QNX bus and the host reference build, so a fault reaches the controller the same way in both.
 5. The bus reports the target's identity in the handshake: `uname()` (OS, release, build, board) plus the CPU architecture from `confstr(_CS_ARCHITECTURE)`, for example `QNX 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le`. Reports and logs record that string, not a label chosen by the runner.
@@ -264,7 +264,7 @@ The bus starts as root, because attaching `/dev/qsil` in the path space needs th
 
 | What | Where |
 |---|---|
-| Resource manager owning `/dev/qsil`: `resmgr_attach`, `iofunc_*`, custom `io_read` (per-open snapshot OCB), `io_write`, `io_msg`, `io_unblock`, `close_ocb` | [`target/qnx/qsil_bus.c`](target/qnx/qsil_bus.c) |
+| Resource manager owning `/dev/qsil`: `resmgr_attach`, `iofunc_*`, custom `io_read` (per-open snapshot OCB), `io_write`, `io_msg`, `io_unblock`, `io_close_ocb` | [`target/qnx/qsil_bus.c`](target/qnx/qsil_bus.c) |
 | Lockstep with native message passing: `MsgSend()` + `_IO_MSG` on the fd, deferred `MsgReply()` from the link thread, `MsgError(EINTR)` on unblock | [`target/qnx/qsil_qnx.c`](target/qnx/qsil_qnx.c) `qsil_step()`, [`target/qnx/qsil_bus.c`](target/qnx/qsil_bus.c) `io_msg()`, `io_unblock()`, `link_thread()` |
 | `ClockCycles()` and `SYSPAGE_ENTRY(qtime)->cycles_per_sec` for step timing | [`target/qnx/qsil_qnx.c`](target/qnx/qsil_qnx.c) |
 | Paced mode: periodic `timer_create()` with a `SIGEV_PULSE` sigevent, `pulse_attach()` on the resource manager's dispatch, `message_connect()`; priorities set with `on -p` | [`target/qnx/qsil_bus.c`](target/qnx/qsil_bus.c) `paced_start()`, `paced_pulse()`; [`target/qnx/qsil-paced.sh`](target/qnx/qsil-paced.sh) |

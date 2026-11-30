@@ -1,6 +1,6 @@
 # Evidence
 
-Logs and transcripts from the runs described in the README, recorded on 2026-11-29 (the codelab pitfall flags and pitfall 3 receive IDs on 2026-11-30) on a Windows 11 host with QNX SDP 8.0 (Software Center lists 8.0.6; `sdp-package-versions.txt`), qcc 12.2.0 and QEMU 11.1.0. Local user paths are replaced by `<you>`. The bus's target string includes the CPU architecture (`x86_64`, `aarch64le`) from the third inspection round on; logs and runs recorded earlier (`aarch64-fma-finding.md`, `suite-qnx-aarch64-vs-host-default-fma.log`, `../runs/aarch64-fma-default/`) show only the board (`x86pc`, `QEMU_virt`).
+Logs and transcripts from the runs described in the README, recorded on 2026-11-30 with the frozen build (suites, thermal, float variant, live fault, link drop, paced runs and the codelab; the target transcripts, readme-repro, SDP package list and the paced runs before the host timer fix are from 2026-11-29) on a Windows 11 host with QNX SDP 8.0 (Software Center lists 8.0.6; `sdp-package-versions.txt`), qcc 12.2.0 and QEMU 11.1.0. Local user paths are replaced by `<you>`. The bus's target string includes the CPU architecture (`x86_64`, `aarch64le`) from the third inspection round on; logs and runs recorded earlier (`aarch64-fma-finding.md`, `suite-qnx-aarch64-vs-host-default-fma.log`, `../runs/aarch64-fma-default/`) show only the board (`x86pc`, `QEMU_virt`).
 
 ## Findings
 | File | What it shows |

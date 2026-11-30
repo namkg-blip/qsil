@@ -1,4 +1,4 @@
-Recorded 2026-11-29 with the current bus (qsil-bus runs as qnxuser, uid 1000, after attaching /dev/qsil).
+Recorded 2026-11-29 (qsil-bus runs as qnxuser, uid 1000, after attaching /dev/qsil).
 $ uname -a
 QNX qsil-arm 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
 $ getconf _CS_ARCHITECTURE

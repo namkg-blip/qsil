@@ -1,4 +1,4 @@
-# Finding: the controller under test differs on QNX aarch64 (2026-11-29)
+# Finding: the controller under test differs on QNX aarch64 (found 2026-11-29, logs re-recorded 2026-11-30 with the frozen build)
 
 Controller under test: `examples/thermal/thermal.c` (battery cooling fan, NTC thermistor converted with `log()` on every 10 ms step, first-order filter `t_filt += alpha * (t_meas - t_filt)`).
 Both builds use the compiler's default floating-point flags for the controller (`-std=gnu11 -O2` and no floating-point option), as a product build easily is. Only qsil's own harness code is built with `-ffp-contract=off`.
